@@ -1,0 +1,6 @@
+{
+  "name": "Roman Urdu Screen Translator",
+  "description": "Native Android Kotlin + Jetpack Compose floating bubble live screen translator outputting pure Roman Urdu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Roman Urdu Screen Translator</string>
+    <string name="notification_channel_name">Screen Translator Bubble</string>
+    <string name="notification_channel_desc">Keeps the floating Roman Urdu screen translator bubble active over apps.</string>
+    <string name="notification_running_text">Floating bubble active — tap bubble to translate screen</string>
+    <string name="stop_bubble">Stop</string>
+</resources>
