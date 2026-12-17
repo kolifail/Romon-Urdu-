@@ -58,7 +58,7 @@ class ScreenCaptureManager(private val context: Context) {
         if (resultCode != Activity.RESULT_OK) return false
         releaseProjection()
         return try {
-            val projection = projectionManager.getMediaProjection(resultCode, data)
+            val projection = projectionManager.getMediaProjection(resultCode, data) ?: return false
             projection.registerCallback(projectionCallback, captureHandler)
             mediaProjection = projection
             projectionActive = true

@@ -24,8 +24,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.ClearAll
 import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.LayersClear
 import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -253,7 +253,7 @@ private fun BubbleQuickMenu(
                     .padding(horizontal = 14.dp, vertical = 11.dp)
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.LayersClear,
+                    imageVector = Icons.Rounded.ClearAll,
                     contentDescription = null,
                     tint = Color(0xFFFCA5A5),
                     modifier = Modifier.size(18.dp)
