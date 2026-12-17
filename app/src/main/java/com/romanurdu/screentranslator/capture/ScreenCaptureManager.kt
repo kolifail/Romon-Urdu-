@@ -89,15 +89,16 @@ class ScreenCaptureManager(private val context: Context) {
         var virtualDisplay: VirtualDisplay? = null
 
         try {
-            imageReader = ImageReader.newInstance(width, height, PixelFormat.RGBA_8888, 2)
+            val reader = ImageReader.newInstance(width, height, PixelFormat.RGBA_8888, 2)
+            imageReader = reader
             val bitmap = withTimeoutOrNull(CAPTURE_TIMEOUT_MS) {
                 suspendCancellableCoroutine { continuation ->
                     var resumed = false
-                    imageReader.setOnImageAvailableListener({ reader ->
+                    reader.setOnImageAvailableListener({ availableReader ->
                         if (resumed) return@setOnImageAvailableListener
                         var image: Image? = null
                         try {
-                            image = reader.acquireLatestImage()
+                            image = availableReader.acquireLatestImage()
                             if (image != null) {
                                 resumed = true
                                 val captured = imageToBitmap(image, width, height)
@@ -119,7 +120,7 @@ class ScreenCaptureManager(private val context: Context) {
                         height,
                         densityDpi,
                         DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
-                        imageReader.surface,
+                        reader.surface,
                         null,
                         captureHandler
                     )
